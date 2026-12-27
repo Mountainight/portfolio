@@ -537,7 +537,7 @@ const drawDo=()=>{$('dogrid').innerHTML=DO.map(d=>`<a class="dc" href="${DIR[d.k
 const rv={i:-1,v:null};
 const drawRv=()=>{$('ticks').innerHTML=RV.map((r,i)=>`<button type="button" data-r="${i}" aria-label="${esc(r.t[lang][0])}"></button>`).join('');const i=rv.i;rv.i=-1;if(i>=0)capRv(i)};
 const capRv=i=>{if(i===rv.i)return;rv.i=i;const c=$('rvc');c.classList.add('off');clearTimeout(rv.h);if(i<0)return;rv.h=setTimeout(()=>{const t=RV[i].t[lang];c.children[0].textContent=t[0];c.children[1].textContent=t[1];$('rv').setAttribute('aria-label',t[0]);c.classList.remove('off')},(rv.v._t?0:rv.v.currentTime-RV[i].a)<.6?420:120)};
-(()=>{const v=rv.v=$('rvv'),mq=matchMedia('(max-width:640px)'),dur=45.74;let on=false,raf=0;const now=()=>v._t?((performance.now()-v._t)/1000)%dur:v.currentTime;
+(()=>{const v=rv.v=$('rvv'),mq=matchMedia('(max-width:640px)'),dur=42.1;let on=false,raf=0;const now=()=>v._t?((performance.now()-v._t)/1000)%dur:v.currentTime;
  const src=()=>{const n=mq.matches?'reel_v':'reel_h';if(!v.src.endsWith(n+'.mp4')){v.poster='img/'+n+'.jpg';v.src='img/'+n+'.mp4'}};
  const tick=()=>{raf=0;const t=now(),i=RV.findIndex(r=>t>=r.a&&t<r.b-.12);capRv(i);const b=$('ticks').children;for(let j=0;j<b.length;j++){const r=RV[j];b[j].style.setProperty('--p',(Math.max(0,Math.min(1,(t-r.a)/(r.b-r.a)))*100).toFixed(1)+'%')}if(on&&(!v.paused||v._t))raf=requestAnimationFrame(tick)};
  v.addEventListener('play',()=>{if(!raf)raf=requestAnimationFrame(tick)});v.addEventListener('alt',()=>{if(!raf)raf=requestAnimationFrame(tick)});v.addEventListener('seeked',tick);
