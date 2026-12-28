@@ -4,7 +4,13 @@ Disallow: /
 User-agent: YandexBot
 Disallow: /
 
+User-agent: YandexImages
+Disallow: /
+
 User-agent: Mail.RU_Bot
+Disallow: /
+
+User-agent: Googlebot-Image
 Disallow: /
 
 User-agent: *
